@@ -1,12 +1,13 @@
 {
-  "modelo": "Nivus",
-  "marca": "Volkswagen",
-  "situacao": "disponivel",
-  "destaque": true,
   "fotos": [
     "/fotos/nivus.webp"
   ],
-  "tipo": "SUV cupê",
+  "marca": "Volkswagen",
+  "modelo": "Nivus",
+  "ano": "2022",
   "cor": "Branco",
+  "tipo": "SUV cupê",
+  "situacao": "disponivel",
+  "destaque": true,
   "ordem": 1
 }
