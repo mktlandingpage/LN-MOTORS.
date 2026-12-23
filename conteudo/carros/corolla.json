@@ -1,0 +1,12 @@
+{
+  "modelo": "Corolla",
+  "marca": "Toyota",
+  "situacao": "disponivel",
+  "destaque": true,
+  "fotos": [
+    "/fotos/corolla.webp"
+  ],
+  "tipo": "Sedã",
+  "cor": "Cinza",
+  "ordem": 3
+}

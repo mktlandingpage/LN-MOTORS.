@@ -1,0 +1,12 @@
+{
+  "modelo": "Fastback",
+  "marca": "Fiat",
+  "situacao": "disponivel",
+  "destaque": true,
+  "fotos": [
+    "/fotos/fastback.webp"
+  ],
+  "tipo": "SUV cupê",
+  "cor": "Preto",
+  "ordem": 4
+}

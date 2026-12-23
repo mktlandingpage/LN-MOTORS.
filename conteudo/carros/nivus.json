@@ -1,0 +1,12 @@
+{
+  "modelo": "Nivus",
+  "marca": "Volkswagen",
+  "situacao": "disponivel",
+  "destaque": true,
+  "fotos": [
+    "/fotos/nivus.webp"
+  ],
+  "tipo": "SUV cupê",
+  "cor": "Branco",
+  "ordem": 1
+}

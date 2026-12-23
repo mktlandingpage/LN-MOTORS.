@@ -1,0 +1,12 @@
+{
+  "modelo": "Compass",
+  "marca": "Jeep",
+  "situacao": "disponivel",
+  "destaque": true,
+  "fotos": [
+    "/fotos/compass.webp"
+  ],
+  "tipo": "SUV",
+  "cor": "Cinza",
+  "ordem": 2
+}

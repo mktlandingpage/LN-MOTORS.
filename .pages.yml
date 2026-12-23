@@ -1,0 +1,143 @@
+# Painel de edição (https://app.pagescms.org). Define o que o dono da loja vê e pode mudar.
+media:
+  input: fotos
+  output: /fotos
+  label: Fotos
+  extensions: [jpg, jpeg, png, webp]
+  rename: random
+  maxsize: 15MB
+
+content:
+  - name: carros
+    label: Carros
+    icon: Car01
+    type: collection
+    path: conteudo/carros
+    filename: '{modelo}-{year}{month}{day}-{hour}{minute}{second}.json'
+    subfolders: false
+    create: { label: Adicionar carro }
+    operations: { rename: false }
+    view:
+      primary: modelo
+      fields: [fotos, modelo, marca, ano, preco, situacao, ordem]
+      search: [modelo, marca]
+      sort: [ordem, modelo, preco]
+      default: { sort: ordem, order: asc }
+    fields:
+      - name: fotos
+        label: Fotos
+        type: image
+        description: "A primeira foto é a capa. Use uma foto com o **carro inteiro**, de lado ou em diagonal, sem cortar as pontas."
+        options:
+          multiple: { max: 12 }
+          unique: true
+      - name: marca
+        label: Marca
+        type: string
+        required: true
+      - name: modelo
+        label: Modelo
+        type: string
+        required: true
+        description: "Exemplo: Corolla XEi"
+      - name: ano
+        label: Ano
+        type: string
+        description: "Exemplo: 2021/2022"
+      - name: km
+        label: Quilometragem
+        type: number
+        description: "Só o número. Exemplo: 45000"
+        options: { min: 0 }
+      - name: preco
+        label: Preço (R$)
+        type: number
+        description: "Só o número, sem ponto. Exemplo: 89900. Em branco, o site mostra “Consulte o valor”."
+        options: { min: 0 }
+      - name: motor
+        label: Motor
+        type: string
+        description: "Exemplo: 1.0 Turbo"
+      - name: cambio
+        label: Câmbio
+        type: select
+        options: { values: [Automático, Manual, CVT, Automatizado] }
+      - name: cor
+        label: Cor
+        type: string
+      - name: tipo
+        label: Carroceria
+        type: select
+        options: { values: [Hatch, Sedã, SUV, SUV cupê, Picape, Minivan, Esportivo, Moto, Utilitário] }
+      - name: situacao
+        label: Situação
+        type: select
+        required: true
+        default: disponivel
+        description: "“Vendido” tira o carro do site e guarda o cadastro."
+        options:
+          values:
+            - { value: disponivel, label: Disponível }
+            - { value: reservado, label: Reservado }
+            - { value: vendido, label: Vendido }
+      - name: destaque
+        label: Mostrar no topo do site
+        type: boolean
+        default: true
+        description: "O velocímetro do topo mostra até 8 carros."
+      - name: ordem
+        label: Ordem
+        type: number
+        description: "1 aparece primeiro. Em branco, vai para o fim."
+        options: { min: 1 }
+      - name: observacoes
+        label: Observações
+        type: text
+        description: "Aparece junto com as fotos, quando o carro tem mais de uma."
+
+  - name: loja
+    label: Dados da loja
+    icon: Store01
+    type: file
+    path: conteudo/loja.json
+    operations: false
+    fields:
+      - name: whatsapp
+        label: WhatsApp com DDD
+        type: string
+        required: true
+        description: "Recebe as mensagens de todos os botões do site. Exemplo: (37) 99987-1358"
+        pattern:
+          regex: '^\+?[0-9 ()\-]{10,20}$'
+          message: Digite o número com DDD.
+      - name: telefone
+        label: Telefone com DDD
+        type: string
+      - name: endereco
+        label: Endereço
+        type: string
+      - name: horario
+        label: Horário de atendimento
+        type: string
+        description: "Exemplo: Segunda a sexta, 8h às 18h. Sábado, 8h às 12h"
+      - name: instagram
+        label: Usuário do Instagram
+        type: string
+        description: "Sem o @. Exemplo: ln_motors_itauna"
+      - name: facebook
+        label: Link do Facebook
+        type: string
+        description: "Endereço completo, começando com https://"
+      - name: aviso
+        label: Aviso ao lado dos carros
+        type: string
+      - name: marcas
+        label: Logos na faixa de marcas
+        type: select
+        options:
+          multiple: true
+          values: [Volkswagen, Toyota, Jeep, Fiat, Chevrolet, Ford, Honda, Hyundai, Nissan, Renault, Peugeot, Citroen, Mitsubishi, Kia, BMW, Audi, Porsche, Volvo]
+
+settings:
+  commit:
+    identity: user

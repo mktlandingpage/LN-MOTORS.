@@ -58,10 +58,7 @@ h1 strong{display:block;font-weight:var(--weight-semi);color:var(--color-accent-
 .carro.saiu{transform:translateX(-7%)}
 .carro.on{opacity:1;transform:none;visibility:visible;transition-delay:.12s,.12s,0s}
 .carro img{width:100%;height:100%}
-.farol{position:absolute;width:34%;aspect-ratio:1.9;transform:translate(-50%,-50%);opacity:0;pointer-events:none;background:radial-gradient(closest-side,rgba(255,250,236,.85),rgba(255,240,205,.4) 9%,rgba(240,205,140,.13) 30%,rgba(217,154,55,.04) 62%,transparent)}
-.farol::after{content:"";position:absolute;left:50%;top:50%;width:62%;height:3%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,250,236,.7),transparent)}
-.carro.on .farol{animation:acende .7s .55s both}
-@keyframes acende{0%{opacity:0}18%{opacity:.8}30%{opacity:.15}60%,100%{opacity:1}}
+.carro.inteira img{object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent)}
 .seletor{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 var(--space-4);margin-top:-14px;padding:0 var(--gutter) var(--space-2)}
 .painel{position:relative;width:168px}
 .painel svg{display:block;width:100%;overflow:visible}
@@ -101,6 +98,22 @@ h1 strong{display:block;font-weight:var(--weight-semi);color:var(--color-accent-
 .card .preco{font-size:var(--font-xl);font-weight:var(--weight-bold);color:var(--color-primary)}
 .card a{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:var(--font-md);font-weight:var(--weight-semi);text-decoration:underline;text-decoration-color:var(--color-accent);text-decoration-thickness:2px;text-underline-offset:5px}
 .card a:focus-visible{outline-color:var(--color-primary)}
+
+.card .foto{position:relative}
+.card .sem{object-fit:contain;padding:18%;opacity:.5}
+.selo{position:absolute;left:var(--space-3);top:var(--space-3);padding:var(--space-1) var(--space-3);background:var(--color-accent);color:var(--color-primary);font-size:var(--font-sm);font-weight:var(--weight-semi)}
+.mais{position:absolute;right:var(--space-2);bottom:var(--space-2);min-height:44px;padding:0 var(--space-3);border:0;border-radius:var(--radius-sm);background:rgba(11,13,24,.86);color:var(--color-white);font-size:var(--font-sm);font-weight:var(--weight-semi)}
+.vazio{padding:var(--space-7) var(--gutter);color:var(--color-silver)}
+
+/* Galeria */
+dialog{width:min(960px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:var(--space-4);border:0;border-radius:var(--radius-md);background:var(--color-secondary);color:var(--color-white);overflow:auto}
+dialog::backdrop{background:rgba(7,9,17,.85)}
+.g-topo{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-3)}
+.g-topo h2{font-size:22px}
+.fecha{display:grid;place-items:center;width:44px;height:44px;border:0;background:none}
+.g-fotos{display:flex;gap:var(--space-2);overflow-x:auto;scroll-snap-type:x mandatory}
+.g-fotos img{flex:0 0 100%;scroll-snap-align:center;height:min(64vh,620px);object-fit:contain;background:var(--color-primary)}
+#g-texto{margin:var(--space-3) 0;color:var(--color-silver);white-space:pre-line}
 
 /* Barra de contato */
 .barra{display:grid}
@@ -265,7 +278,6 @@ footer{background:#070911;padding-top:var(--space-7);font-size:var(--font-md)}
   .carros{height:0;padding-top:73%}
   .card .foto{height:0;padding-top:66.6%;position:relative}
   .card .foto img{position:absolute;top:0;left:0}
-  .farol{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

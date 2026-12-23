@@ -1,0 +1,51 @@
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Se várias edições chegarem juntas, termina a atual e depois publica só a mais recente.
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+      - name: Reaproveitar o modelo de recorte
+        uses: actions/cache@v6
+        with:
+          path: .cache/modelo
+          key: modelo-${{ hashFiles('scripts/montar.py') }}
+          restore-keys: modelo-
+      - name: Reaproveitar as fotos já tratadas
+        uses: actions/cache@v6
+        with:
+          path: .cache/fotos
+          key: fotos-${{ hashFiles('fotos/**', 'conteudo/carros/**', 'scripts/montar.py') }}
+          restore-keys: fotos-
+      - run: pip install -r scripts/requirements.txt
+      - run: python scripts/montar.py
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: pages
+        uses: actions/deploy-pages@v5
