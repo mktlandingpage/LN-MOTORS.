@@ -36,3 +36,20 @@ pip install -r scripts/requirements.txt
 python scripts/montar.py        # use --sem-recorte para ir mais rápido
 python -m http.server -d _site
 ```
+
+## Painel próprio na Cloudflare
+
+Substitui o Pages CMS. O site e o painel (`/painel/`) rodam no mesmo Worker, com os carros em um banco D1 e as fotos no KV. Enquanto a troca não acontece, a versão do GitHub Pages continua igual. As duas não compartilham os dados: o que muda no painel novo não aparece na versão do GitHub Pages.
+
+| Pasta | O que tem |
+| --- | --- |
+| `worker/` | Servidor: dados do site, login e cadastro |
+| `painel/` | Telas do painel |
+| `fotos-iniciais/` | Fotos dos 4 primeiros carros, já tratadas |
+| `testes/` | Testes do servidor (`npm test`) |
+
+- **Publicar:** `npx wrangler deploy`. Na primeira vez, o wrangler cria o banco e o KV.
+- **Rodar no computador:** `npm install` e `npm run dev`.
+- **Acesso:** cada pessoa entra por um convite de uso único e cria a própria senha. Quem administra gera os convites em **Dados da loja > Quem pode entrar no painel**. O primeiro convite é gravado direto na tabela `convites`, com o SHA-256 do código.
+- **Foto de capa:** o Cloudflare Images tira o fundo (`segment`) e o próprio navegador monta o carro no showroom. Se o recorte falhar, o carro é publicado só na lista.
+- **Carro excluído:** fica 7 dias no banco antes de ser apagado de vez.
